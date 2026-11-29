@@ -45,7 +45,7 @@ class L {
                 }
                 append("└$border")
             }
-            Log.println(priority, tag, content)
+            Log.println(priority, "itglog", "[$tag] $content")
         }
     }
 }

@@ -9,8 +9,10 @@
             android:theme="@style/Theme.ItgTools"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".SimpleFlowActivity"
+            android:name=".activities.ColdFlowActivity"
             android:theme="@style/Theme.ItgTools" />
+        <activity android:name=".activities.HotFlowActivity"
+            />
     </application>
 
 </manifest>

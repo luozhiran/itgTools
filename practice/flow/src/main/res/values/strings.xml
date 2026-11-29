@@ -1,7 +1,9 @@
 <resources>
     <string name="title_activity_flow_home">FlowHomeActivity</string>
     <string name="flow_home_description">选择一个页面，体验不同的 Flow 实现。</string>
-    <string name="flow_d">xxx</string>
-    <string name="flow_des">xxxxxx</string>
+    <string name="cold_flow_title">冷流（Cold Flow）</string>
+    <string name="cold_flow_description">了解 Flow 如何在收集时启动，以及每次收集都会独立执行上游逻辑。</string>
+    <string name="hot_flow_title">热流（Hot Flow）</string>
+    <string name="hot_flow_description">了解 StateFlow 和 SharedFlow 如何向多个收集者共享更新，以及当前值与回放的区别。</string>
     <string name="compose_open_demo">查看示例 ›</string>
 </resources>

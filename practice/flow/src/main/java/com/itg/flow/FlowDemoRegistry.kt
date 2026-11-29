@@ -2,6 +2,8 @@ package com.itg.flow
 
 import android.app.Activity
 import androidx.annotation.StringRes
+import com.itg.flow.activities.ColdFlowActivity
+import com.itg.flow.activities.HotFlowActivity
 import kotlin.jvm.java
 
 data class FlowDemoEntry(
@@ -13,9 +15,14 @@ data class FlowDemoEntry(
 internal object FlowDemoRegistry {
     val entries = listOf(
         FlowDemoEntry(
-            R.string.flow_d,
-            descriptionRes = R.string.flow_des,
-            activityClass = SimpleFlowActivity::class.java
-        )
+            titleRes = R.string.cold_flow_title,
+            descriptionRes = R.string.cold_flow_description,
+            activityClass = ColdFlowActivity::class.java
+        ),
+        FlowDemoEntry(
+            titleRes = R.string.hot_flow_title,
+            descriptionRes = R.string.hot_flow_description,
+            activityClass = HotFlowActivity::class.java
+        ),
     )
 }
