@@ -52,7 +52,7 @@ import kotlinx.coroutines.flow.onEach
 import kotlin.properties.ReadWriteProperty
 import kotlin.reflect.KProperty
 
-class ComposeViewModel(application: Application) : AndroidViewModel(application) {
+class StateObservationViewModel(application: Application) : AndroidViewModel(application) {
     var count by mutableIntStateOf(0)
 
     // 派生状态：只有满足条件才会变更
@@ -99,8 +99,8 @@ class ComposeViewModel(application: Application) : AndroidViewModel(application)
 }
 
 
-class ComposeRememberActivity2 : AppCompatActivity() {
-    private val vm: ComposeViewModel by viewModels()
+class ComposeStateObservationActivity : AppCompatActivity() {
+    private val vm: StateObservationViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -284,7 +284,7 @@ class ComposeRememberActivity2 : AppCompatActivity() {
         var observedCount by remember { mutableStateOf<Int?>(vm.countLd.value) }
         DisposableEffect(vm.countLd) {
             val observer = Observer<Int> { observedCount = it }
-            vm.countLd.observe(this@ComposeRememberActivity2, observer)
+            vm.countLd.observe(this@ComposeStateObservationActivity, observer)
             onDispose { vm.countLd.removeObserver(observer) }
         }
         ExperimentCard(

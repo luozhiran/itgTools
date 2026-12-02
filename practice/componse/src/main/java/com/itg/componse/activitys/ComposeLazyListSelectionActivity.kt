@@ -33,20 +33,20 @@ import androidx.compose.ui.unit.dp
 import com.itg.componse.R
 import com.itg.componse.ui.theme.ItgToolsTheme
 
-class ComposeListDemoActivity : ComponentActivity() {
+class ComposeLazyListSelectionActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
             ItgToolsTheme {
-                ComposeListDemoScreen(onBack = ::finish)
+                LazyListSelectionScreen(onBack = ::finish)
             }
         }
     }
 }
 
 @Composable
-private fun ComposeListDemoScreen(onBack: () -> Unit) {
+private fun LazyListSelectionScreen(onBack: () -> Unit) {
     var selectedIndex by rememberSaveable { mutableIntStateOf(-1) }
 
     Scaffold(
@@ -134,8 +134,8 @@ private fun ComposeListDemoScreen(onBack: () -> Unit) {
 
 @Preview(showBackground = true)
 @Composable
-private fun ComposeListDemoPreview() {
+private fun LazyListSelectionPreview() {
     ItgToolsTheme {
-        ComposeListDemoScreen(onBack = {})
+        LazyListSelectionScreen(onBack = {})
     }
 }

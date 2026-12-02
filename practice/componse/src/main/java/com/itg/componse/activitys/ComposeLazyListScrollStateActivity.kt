@@ -40,7 +40,7 @@ import com.itg.componse.ui.theme.ItgToolsTheme
 import com.itg.itg_auxiliary.L
 import kotlinx.coroutines.launch
 
-class ComposeRememberActivity3 : ComponentActivity() {
+class ComposeLazyListScrollStateActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()

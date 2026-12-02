@@ -33,10 +33,12 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
+import com.itg.componse.R
 import com.itg.componse.ui.theme.ItgToolsTheme
 import com.itg.itg_auxiliary.L
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -47,7 +49,7 @@ import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 
 /** 提供计数状态，演示自定义 setter、snapshotFlow 和 StateFlow。 */
-class RememberViewModel(application: Application) : AndroidViewModel(application) {
+class StateRetentionAndFlowViewModel(application: Application) : AndroidViewModel(application) {
     var count by mutableIntStateOf(0) //如果设置的值相同不会触发重组
 
     /*mutableIntStateOf(0)返回的 MutableState 它本身不具有观察者模式，不能监控其值的变化，它的值变化可以驱动重组功能*/
@@ -113,9 +115,9 @@ class RememberViewModel(application: Application) : AndroidViewModel(application
 
 }
 
-class ComposeRememberActivity : ComponentActivity() {
+class ComposeStateRetentionAndFlowActivity : ComponentActivity() {
 
-    private val md: RememberViewModel by viewModels()
+    private val md: StateRetentionAndFlowViewModel by viewModels()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -134,7 +136,7 @@ class ComposeRememberActivity : ComponentActivity() {
                             ) {
                                 TextButton(onClick = ::finish) { Text("返回") }
                                 Text(
-                                    text = "Compose 状态实验",
+                                    text = stringResource(R.string.compose_list_remember_title),
                                     modifier = Modifier.padding(start = 8.dp),
                                     style = MaterialTheme.typography.titleLarge,
                                 )
@@ -219,7 +221,7 @@ class ComposeRememberActivity : ComponentActivity() {
     @Composable
     fun RememberScene3() {
         var abc = 9
-        val newMd: RememberViewModel by viewModels()
+        val newMd: StateRetentionAndFlowViewModel by viewModels()
         L.e("Hello","--------RememberScene3-----------${newMd.count}  ${md.count}   ${abc}")
         StateDemoCard(
             number = "03",

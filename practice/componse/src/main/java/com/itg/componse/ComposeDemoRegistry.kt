@@ -2,10 +2,10 @@ package com.itg.componse
 
 import android.app.Activity
 import androidx.annotation.StringRes
-import com.itg.componse.activitys.ComposeListDemoActivity
-import com.itg.componse.activitys.ComposeRememberActivity
-import com.itg.componse.activitys.ComposeRememberActivity2
-import com.itg.componse.activitys.ComposeRememberActivity3
+import com.itg.componse.activitys.ComposeLazyListSelectionActivity
+import com.itg.componse.activitys.ComposeStateRetentionAndFlowActivity
+import com.itg.componse.activitys.ComposeStateObservationActivity
+import com.itg.componse.activitys.ComposeLazyListScrollStateActivity
 import kotlin.jvm.java
 
 internal data class ComposeDemoEntry(
@@ -19,22 +19,22 @@ internal object ComposeDemoRegistry {
         ComposeDemoEntry(
             titleRes = R.string.compose_list_demo_title,
             descriptionRes = R.string.compose_list_demo_description,
-            activityClass = ComposeListDemoActivity::class.java,
+            activityClass = ComposeLazyListSelectionActivity::class.java,
         ),
         ComposeDemoEntry(
             titleRes = R.string.compose_list_remember_title,
             descriptionRes = R.string.compose_list_remember_description,
-            activityClass = ComposeRememberActivity::class.java,
+            activityClass = ComposeStateRetentionAndFlowActivity::class.java,
         ),
         ComposeDemoEntry(
             titleRes = R.string.compose_list_remember_title2,
             descriptionRes = R.string.compose_list_remember_description2,
-            activityClass = ComposeRememberActivity2::class.java,
+            activityClass = ComposeStateObservationActivity::class.java,
         ),
         ComposeDemoEntry(
             titleRes = R.string.compose_lazy_list_title,
             descriptionRes = R.string.compose_lazy_list_description,
-            activityClass = ComposeRememberActivity3::class.java,
+            activityClass = ComposeLazyListScrollStateActivity::class.java,
         ),
     )
 }

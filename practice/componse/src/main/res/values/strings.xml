@@ -4,7 +4,7 @@
     <string name="compose_home_description">选择一个页面，体验不同的 Compose 实现。</string>
     <string name="compose_open_demo">查看示例 ›</string>
     <string name="compose_back">返回</string>
-    <string name="compose_list_demo_title">LazyColumn 列表示例</string>
+    <string name="compose_list_demo_title">LazyColumn 列表选中状态</string>
     <string name="compose_list_demo_description">可滚动列表、稳定键与选中状态</string>
     <string name="compose_list_demo_hint">点击任意条目查看选中效果。列表包含 50 条数据。</string>
     <string name="compose_list_item_title">示例条目 %1$d</string>
@@ -12,13 +12,13 @@
     <string name="compose_list_item_selected">已选中</string>
 
 
-    <string name="compose_list_remember_title">在重组（recompose）期间保存状态</string>
+    <string name="compose_list_remember_title">Compose 状态保留与 Flow 收集</string>
     <string name="compose_list_remember_description">对比 remember 的重组保留、rememberSaveable 的旋转恢复与 ViewModel 共享状态，并演示 snapshotFlow 监听和 StateFlow 收集。</string>
 
-    <string name="compose_list_remember_title2">Compose 重组与状态监听进阶</string>
+    <string name="compose_list_remember_title2">Compose 状态变化监听方式</string>
     <string name="compose_list_remember_description2">通过计数实验了解 SideEffect、derivedStateOf、Snapshot 快照监听、自定义状态委托与 LiveData 桥接。</string>
 
-    <string name="compose_lazy_list_title">LazyColumn 列表滚动状态</string>
+    <string name="compose_lazy_list_title">LazyColumn 滚动状态与回顶</string>
     <string name="compose_lazy_list_description">通过 rememberLazyListState 管理 100 条数据的滚动位置，并点击按钮平滑回到顶部。</string>
     <string name="compose_lazy_list_intro_title">滑动列表，观察状态变化</string>
     <string name="compose_lazy_list_intro_description">列表会记住滚动位置；滑过第 3 项后，可一键平滑返回顶部。</string>
