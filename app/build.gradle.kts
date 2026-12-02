@@ -69,4 +69,5 @@ dependencies {
     implementation(project(":itg-ksp-annotations"))
     implementation(project(":itg-ksp-runtime"))
     implementation(project(":monitor:MatrixTraceCanary"))
+    implementation(project(":practice:uipe"))
 }
