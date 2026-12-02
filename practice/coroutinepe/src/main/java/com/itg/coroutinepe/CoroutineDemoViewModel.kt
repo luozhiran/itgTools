@@ -51,9 +51,10 @@ class CoroutineDemoViewModel : ViewModel() {
             val total = coroutineScope {// 开辟一个局部、结构化的子作用域
                 // async 适合并发取得两个结果；await 挂起等待，不阻塞主线程。
                 val first = async { delay(180); 10 }
-                val second = async { delay(100); 20 }
+                val second = async { delay(4000); 20 }
                 first.await() + second.await()
             }
+            //等待 上面的coroutineScope执行完成后，在执行下面的代码
             log("coroutineScope 中的两个结果相加：$total")
 
             // withContext 适合切换执行环境，并顺序取得返回值。
