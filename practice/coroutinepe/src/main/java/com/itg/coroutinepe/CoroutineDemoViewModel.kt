@@ -48,7 +48,7 @@ class CoroutineDemoViewModel : ViewModel() {
         // Android 主线程不使用 runBlocking：它会阻塞 UI。这里由 ViewModel 提供作用域。
         viewModelScope.launch {
             log("launch 立即返回 Job；下面的 coroutineScope 会等待内部任务")
-            val total = coroutineScope {
+            val total = coroutineScope {// 开辟一个局部、结构化的子作用域
                 // async 适合并发取得两个结果；await 挂起等待，不阻塞主线程。
                 val first = async { delay(180); 10 }
                 val second = async { delay(100); 20 }
@@ -57,6 +57,7 @@ class CoroutineDemoViewModel : ViewModel() {
             log("coroutineScope 中的两个结果相加：$total")
 
             // withContext 适合切换执行环境，并顺序取得返回值。
+            //withContext 会挂起当前协程（suspend），串行等待内部块执行完成之后，才继续后面代码
             val doubled = withContext(Dispatchers.Default) { total * 2 }
             log("withContext(Default) 返回：$doubled")
 
