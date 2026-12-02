@@ -2,7 +2,7 @@
 
 > **先记住：** 任务要跟谁一起结束，就使用谁持有的作用域。`viewModelScope` 跟随 `ViewModel`；`lifecycleScope` 跟随某个 `LifecycleOwner`；`rememberCoroutineScope` 跟随调用它的位置在 Compose 组合中的生命周期。
 
-这里的“Android 自提供”指 **AndroidX / Jetpack 提供或管理的协程作用域**，不是 Android 平台给每个 `Activity` 内置了一个 `CoroutineScope`。代码片段着重展示用法，省略常规 `import`。关于 `Job` 取消如何传递，可接着看 [取消协程](取消协程.md)。
+这里的“Android 自提供”指 **AndroidX / Jetpack 提供或管理的协程作用域**，不是 Android 平台给每个 `Activity` 内置了一个 `CoroutineScope`。代码片段着重展示用法，省略常规 `import`。可运行示例见 [协程演示页](../com/itg/coroutinepe/CoroutineDemoActivity.kt) 和 [Fragment 作用域演示](../com/itg/coroutinepe/FragmentScopeDemoActivity.kt)；关于 `Job` 取消如何传递，可接着看 [取消协程](取消协程.md)。
 
 ## 先用一张表选择
 
@@ -213,6 +213,6 @@ fun greeting(userId: String): State<String> =
 | `collectAsStateWithLifecycle()` | 在 Compose 中按生命周期收集 Flow，并转成 `State` | 管理这次收集，不返回通用 `CoroutineScope` |
 | `flowWithLifecycle()` | 让单条 Flow 按生命周期收集 | 改变收集行为，不创建供业务代码持有的根作用域 |
 
-**依赖提示：**本仓库的 `coroutinepe` 模块目前尚未配置 Kotlin、Lifecycle、Compose 依赖。本文示例是学习用代码；放入模块运行前，需先配置对应插件和依赖。`viewModelScope` 需要 Lifecycle ViewModel，`lifecycleScope` / `repeatOnLifecycle` 需要 Lifecycle Runtime，`ProcessLifecycleOwner`、`LifecycleService`、`NavBackStackEntry` 分别需要 Lifecycle Process、Lifecycle Service、Navigation 依赖；Compose 示例需要相应 Compose 依赖，`collectAsStateWithLifecycle` 另需 Lifecycle Runtime Compose。
+**依赖提示：**本仓库的 `coroutinepe` 模块已配置运行本页 ViewModel、Activity、Fragment、Compose 示例所需的依赖。文中的 `ProcessLifecycleOwner`、`LifecycleService`、`NavBackStackEntry` 片段尚需分别添加 Lifecycle Process、Lifecycle Service、Navigation 依赖后才能直接放入该模块编译。
 
 参考：[Android 生命周期感知协程](https://developer.android.com/topic/libraries/architecture/coroutines)、[Lifecycle 与 Flow 收集](https://developer.android.com/topic/libraries/architecture/views/coroutines-views)、[Lifecycle API](https://developer.android.com/reference/kotlin/androidx/lifecycle/package-summary)、[Compose 副作用](https://developer.android.com/develop/ui/compose/side-effects)、[Compose 状态](https://developer.android.com/develop/ui/compose/state)、[ProcessLifecycleOwner](https://developer.android.com/reference/androidx/lifecycle/ProcessLifecycleOwner)、[NavBackStackEntry](https://developer.android.com/reference/androidx/navigation/NavBackStackEntry)、[CoroutineWorker](https://developer.android.com/reference/kotlin/androidx/work/CoroutineWorker)。

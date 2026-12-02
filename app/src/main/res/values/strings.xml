@@ -39,5 +39,7 @@
     <string name="ui_examples_ksp_tabs">KSP Tabs · 注解生成</string>
     <string name="flow_tile">Flow页面实例</string>
     <string name="flow_title_description">体验Flow</string>
+    <string name="coroutine_tile">协程示例</string>
+    <string name="coroutine_description">创建、取消、监督与生命周期作用域</string>
 
 </resources>

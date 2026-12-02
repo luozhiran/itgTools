@@ -13,6 +13,7 @@ import com.itg.itgtools.databinding.ActivityMainBinding
 import com.itg.itgtools.route.RoutePath
 import com.itg.componse.ComponseHomeActivity
 import com.itg.flow.FlowHomeActivity
+import com.itg.coroutinepe.CoroutineDemoActivity
 import com.therouter.router.Route
 
 @Route(path = RoutePath.MAIN_HOME_ACTIVITY)
@@ -39,6 +40,7 @@ class MainActivity : AutoBindingBaseActivity<ActivityMainBinding, MainModel>() {
                 ExploreItem(R.string.home_matrix_title, R.string.home_matrix_description, MatrixTraceDemoActivity::class.java),
                 ExploreItem(R.string.home_compose_title, R.string.home_compose_description, ComponseHomeActivity::class.java),
                 ExploreItem(R.string.flow_tile, R.string.flow_title_description, FlowHomeActivity::class.java),
+                ExploreItem(R.string.coroutine_tile, R.string.coroutine_description, CoroutineDemoActivity::class.java),
             ),
         )
     }
