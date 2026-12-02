@@ -41,8 +41,10 @@ import com.itg.componse.ui.theme.ItgToolsTheme
 import com.itg.itg_auxiliary.L
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.launchIn
 import kotlinx.coroutines.flow.onEach
+import kotlinx.coroutines.launch
 
 /** 提供计数状态，演示自定义 setter、snapshotFlow 和 StateFlow。 */
 class RememberViewModel(application: Application) : AndroidViewModel(application) {
@@ -100,7 +102,7 @@ class RememberViewModel(application: Application) : AndroidViewModel(application
      */
 
     private val _mutableStateFlowCount = MutableStateFlow(0)
-    val mutableStateFlowCount = _mutableStateFlowCount.asStateFlow() //对吧使用的
+    val mutableStateFlowCount = _mutableStateFlowCount.asStateFlow() //对外使用的
 
     /** 更新 StateFlow 中的计数，供 RememberScene5 的按钮调用。 */
     fun increase() {

@@ -11,8 +11,9 @@
         <activity
             android:name=".activities.ColdFlowActivity"
             android:theme="@style/Theme.ItgTools" />
-        <activity android:name=".activities.HotFlowActivity"
-            />
+        <activity
+            android:name=".activities.HotFlowActivity"
+            android:theme="@style/Theme.ItgTools" />
     </application>
 
 </manifest>
