@@ -1,6 +1,6 @@
 # `callbackFlow` 与 `suspendCancellableCoroutine`
 
-> **一句话理解：**旧 API 用监听器不断回调数据，`callbackFlow` 把这些回调接进一个 Flow，让调用方可以用 `collect`、`map`、`filter` 等 Flow 操作处理数据。
+> **一句话理解：** 旧 API 用监听器不断回调数据，`callbackFlow` 把这些回调接进一个 Flow，让调用方可以用 `collect`、`map`、`filter` 等 Flow 操作处理数据。
 
 ## 它解决什么问题？
 
