@@ -56,7 +56,7 @@
 2. `onBindViewHolder(holder, position)`：让某个 ViewHolder 显示 `position` 对应的数据；同一个 holder 可能被多次绑定到不同数据。
 3. `getItemCount()`：告诉 RecyclerView 当前有多少条数据。使用 `ListAdapter` 时，这部分由它管理。
 
-**最容易忽略的点：绑定必须完整。**例如 A 条目的“已选中”图标显示后，这个 ViewHolder 被复用到未选中的 B 条目；如果绑定 B 时只设置标题、不把图标隐藏，B 就会错误地显示“已选中”。不要把某条数据的长期状态只藏在 ViewHolder 中，应以数据模型中的状态为准，每次绑定都设置相关 View 属性。
+**最容易忽略的点：绑定必须完整。** 例如 A 条目的“已选中”图标显示后，这个 ViewHolder 被复用到未选中的 B 条目；如果绑定 B 时只设置标题、不把图标隐藏，B 就会错误地显示“已选中”。不要把某条数据的长期状态只藏在 ViewHolder 中，应以数据模型中的状态为准，每次绑定都设置相关 View 属性。
 
 ## 4. 为什么性能通常比“全部添加 View”好？
 
@@ -70,7 +70,7 @@ RecyclerView 的性能主要来自两件事：
 | 做法 | 为什么 |
 | --- | --- |
 | 绑定里只做轻量 UI 更新，耗时工作提前完成或交给合适的异步层 | 绑定可能在滚动中频繁执行，主线程耗时会影响帧率 |
-| 数据变化时优先精确通知，或使用 `ListAdapter` + `DiffUtil` | 减少不必要的重新绑定和布局；`notifyDataSetChanged()` 无法指出具体变化，通常作为最后手段 |
+| 更新频繁或条目较复杂时，用精确通知或 `ListAdapter` + `DiffUtil` | 减少无关可见条目的重新绑定和布局；小列表、低频、轻量绑定时，`notifyDataSetChanged()` 也可能足够快 |
 | 使用 `ListAdapter.submitList(newList)` 时提交新的列表实例，不直接改正在展示的列表 | 差异计算需要可比较的旧列表和新列表 |
 | 只有在 **RecyclerView 自身尺寸不受 Adapter 内容变化影响** 时才用 `setHasFixedSize(true)` | 它让 RecyclerView 跳过部分尺寸无关的布局工作；这不表示每个条目高度必须相同 |
 | 需要图片时按显示尺寸加载，并处理 View 复用时的旧请求 | 避免大图占用与错误图片闪现 |
@@ -157,12 +157,55 @@ adapter.submitList(listOf(User(1, "小明"), User(2, "小红")))
 不要把“位置相同”当作“条目相同”：列表前面插入一条后，原来的条目位置都会改变，但它们还是原来的数据。稳定的业务 ID 比位置更适合作为身份。
 这里用 `id` 比较身份，不代表必须调用 `Adapter.setHasStableIds(true)`；后者是另一套可选的条目 ID 机制，入门时先掌握 `DiffUtil` 即可。
 
-## 7. 在本项目里从哪里开始看？
+## 7. `notifyDataSetChanged()` 与其他更新方式，究竟省在哪里？
+
+**先回答“屏幕只显示 8 行，全量刷新不也很快吗？”：是的，完全可能。**`notifyDataSetChanged()` 不会给 1,000 条数据都创建 View；但它只告诉 RecyclerView“数据可能全部变了”，没有指出哪条变了。**当列表已显示、当前有可见条目时，LayoutManager 会让这些可见条目全部重新绑定和布局**，即使实际变化只发生在屏幕外。这里的“可能”应该形容刷新是否足够快，不能用来形容可见条目是否需要重新绑定。
+
+`notifyDataSetChanged()` 发出的是**更新通知**，并不是在调用这一行代码的瞬间就逐个执行 `onBindViewHolder()`。RecyclerView 会在后续布局时处理；如果此时尚未附着到窗口、没有可见条目，自然也没有“当前可见的 8 条”可立即重绑。这是执行**时机**的区别，不表示它会识别出没变化的可见条目并跳过。
+
+下面假设列表有 1,000 条数据，屏幕当前显示 8 条，只改了其中 1 条。表格比较的是更新通知使 RecyclerView 要处理的主要范围：
+
+| 更新方式 | 你告诉 RecyclerView 什么 | 如果改的是可见第 3 条 | 如果改的是屏幕外第 900 条 | 主要代价 |
+| --- | --- | --- | --- | --- |
+| `notifyDataSetChanged()` | 整份数据可能变化 | 这 8 条可见条目都要重新绑定和布局 | 这 8 条可见条目仍要重新绑定和布局 | 调用简单，无须计算差异；主线程做更多可见条目的工作 |
+| `notifyItemChanged(index)` | `index` 位置的内容变了 | 主要更新这 1 条，不必把其他无关条目都重新绑定 | 该条目前不在屏幕上，通常无需立即绑定它；滚动到那里时显示新数据 | 需要你准确维护数据和位置 |
+| `notifyItemChanged(index, payload)` | `index` 位置的某部分内容变了 | 若实现了带 `payloads` 的绑定，可只改相关子 View | 屏幕外的 payload 可能不会保留，之后要能完整绑定 | 需要额外实现局部绑定，且必须有完整绑定作为兜底 |
+| `ListAdapter.submitList(newList)` | 提交一份新的列表 | 先比较新旧列表，再对真正变化的条目发精确通知 | 比较列表有成本，但可避免无关可见条目的整表刷新 | 差异计算、创建新列表；已有列表时差异计算可在后台进行 |
+
+如果是**插入、删除、移动**，手动 Adapter 还有 `notifyItemInserted()`、`notifyItemRemoved()`、`notifyItemMoved()` 等精确通知。它们能告诉 RecyclerView 哪些条目的结构发生变化，便于更新布局和执行对应动画；结构变化仍可能使附近条目重新布局，不能理解成“只有一条 View 做事”。调用前要先正确修改数据，并传入对应的新旧位置。`ListAdapter` 可以替你计算并发送这些通知。
+
+### 对照代码：只改一条用户名
+
+手写 `RecyclerView.Adapter` 时，两种通知**二选一**：
+
+```kotlin
+users[index] = users[index].copy(name = "新名字")
+adapter.notifyDataSetChanged() // 简单：所有可见条目重新绑定与布局
+
+// 如果能确定只有这一条的内容变化，就改用：
+// adapter.notifyItemChanged(index)
+```
+
+使用前面的 `ListAdapter` 时，不直接修改 `currentList`，而是提交新列表：
+
+```kotlin
+adapter.submitList(
+    adapter.currentList.map { user ->
+        if (user.id == targetId) user.copy(name = "新名字") else user
+    }
+)
+```
+
+`DiffUtil` 会比较新旧列表，找出内容改变的用户，再发出相应通知。它节省的主要是**无关可见条目的绑定和布局**，不是“避免创建其余 999 个 View”——RecyclerView 本来就不会一次创建 1,000 个条目 View。它自身也有遍历、比较列表的成本，所以**小列表、更新少、`onBindViewHolder()` 很轻**时，直接 `notifyDataSetChanged()` 完全可以先用；更新频繁、绑定昂贵、需要准确的插入删除动画时，再选精确通知或 `ListAdapter`。
+
+还要区分**滚动复用**与**数据更新**：滑动时 ViewHolder 回收复用，解决的是大量条目 View 的创建成本；`notifyItem...()` / `DiffUtil` 解决的是数据变化时不必要的重新绑定和布局成本。这是两条不同的优化路径。
+
+## 8. 在本项目里从哪里开始看？
 
 1. [MainActivity](../../../../../../app/src/main/java/com/itg/itgtools/MainActivity.kt) 给首页 RecyclerView 设置 `LinearLayoutManager` 和 Adapter。
 2. [HomeExploreAdapter](../../../../../../app/src/main/java/com/itg/itgtools/HomeExploreAdapter.kt) 展示 `ListAdapter`、ViewHolder、`onCreateViewHolder()`、`onBindViewHolder()` 与 `DiffUtil.ItemCallback` 的实际用法。
 3. [RecycleViewActivity](../com/itg/uipe/xml_activity/RecycleViewActivity.kt) 目前只是 `uipe` 中的空页面骨架，还没有列表实现；学习时先对照首页的现成实现。
 
-**建议练习顺序：**先显示 20 条文本 → 滚动时在 `onCreateViewHolder` / `onBindViewHolder` 打日志，观察复用 → 增删一条数据并用 `submitList` 更新 → 加一个“选中”状态，检查回收后是否串位。
+**建议练习顺序：** 先显示 20 条文本 → 滚动时在 `onCreateViewHolder` / `onBindViewHolder` 打日志，观察复用 → 增删一条数据并用 `submitList` 更新 → 加一个“选中”状态，检查回收后是否串位。
 
 参考：[Android RecyclerView 入门](https://developer.android.com/develop/ui/views/layout/recyclerview)、[RecyclerView API 与回收机制](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView)、[Adapter 更新通知](https://developer.android.com/reference/androidx/recyclerview/widget/RecyclerView.Adapter)、[ListAdapter 与差异计算](https://developer.android.com/reference/androidx/recyclerview/widget/ListAdapter)。
