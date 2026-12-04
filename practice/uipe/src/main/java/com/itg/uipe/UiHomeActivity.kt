@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.itg.uipe.ui.theme.ItgToolsTheme
+import com.itg.uipe.xml_activity.LocationDemoActivity
 import com.itg.uipe.xml_activity.RecycleViewActivity
 
 private data class UiDemoDestination(
@@ -33,6 +34,11 @@ private data class UiDemoDestination(
 )
 
 private val uiDemos = listOf(
+    UiDemoDestination(
+        title = "View 坐标与显示区域",
+        description = "观察屏幕、窗口、可见区域和显示尺寸的实际数值",
+        activityClass = LocationDemoActivity::class.java,
+    ),
     UiDemoDestination(
         title = "RecyclerView",
         description = "查看 RecyclerView 示例",

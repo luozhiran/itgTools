@@ -13,6 +13,11 @@
             android:exported="false"
             android:theme="@style/Theme.UiPe"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".xml_activity.LocationDemoActivity"
+            android:exported="false"
+            android:theme="@style/Theme.UiPe"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:id="@+id/locationDemoRoot"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="View 坐标与显示区域"
+            android:textAppearance="?attr/textAppearanceHeadline6" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="观察下方目标 View 的位置。旋转、分屏、滚动或弹出键盘后，数值会重新读取；详细日志请在 Logcat 中筛选 itglog。" />
+
+        <TextView
+            android:id="@+id/locationTarget"
+            android:layout_width="match_parent"
+            android:layout_height="80dp"
+            android:layout_marginTop="24dp"
+            android:background="#D9E8FF"
+            android:gravity="center"
+            android:text="目标 View：观察我的左上角"
+            android:textColor="#14345D"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/locationRefresh"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="重新读取坐标" />
+
+        <Button
+            android:id="@+id/locationShowDialog"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="打开浮动窗口示例" />
+
+        <EditText
+            android:id="@+id/locationKeyboardInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:hint="点击这里弹出软键盘，观察可见区域"
+            android:inputType="text"
+            android:singleLine="true" />
+
+        <TextView
+            android:id="@+id/locationResult"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="等待布局完成…"
+            android:textIsSelectable="true" />
+    </LinearLayout>
+</ScrollView>
