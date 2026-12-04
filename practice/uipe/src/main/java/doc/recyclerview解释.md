@@ -75,7 +75,7 @@ RecyclerView 的性能主要来自两件事：
 | 只有在 **RecyclerView 自身尺寸不受 Adapter 内容变化影响** 时才用 `setHasFixedSize(true)` | 它让 RecyclerView 跳过部分尺寸无关的布局工作；这不表示每个条目高度必须相同 |
 | 需要图片时按显示尺寸加载，并处理 View 复用时的旧请求 | 避免大图占用与错误图片闪现 |
 
-条目非常多且数据需要逐页加载时，可以进一步学习 Paging；它解决的是**数据分批获取与展示**，和 RecyclerView 的 **View 回收复用**是两层问题。
+条目非常多且数据需要逐页加载时，可以进一步学习 [Paging](paging解释.md)；它解决的是**数据分批获取与展示**，和 RecyclerView 的 **View 回收复用**是两层问题。
 
 ## 5. 一个最小例子：显示用户列表
 
