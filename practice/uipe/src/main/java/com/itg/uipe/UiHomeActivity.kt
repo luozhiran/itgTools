@@ -25,7 +25,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.itg.uipe.ui.theme.ItgToolsTheme
 import com.itg.uipe.xml_activity.LocationDemoActivity
-import com.itg.uipe.xml_activity.RecycleViewActivity
+import com.itg.uipe.xml_activity.recycles.RecycleViewActivity
 
 private data class UiDemoDestination(
     val title: String,

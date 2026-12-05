@@ -1,3 +1,4 @@
 <resources>
     <string name="uipe_name">uiPe</string>
+    <string name="recycle_item_subtitle">RecyclerView 列表项</string>
 </resources>

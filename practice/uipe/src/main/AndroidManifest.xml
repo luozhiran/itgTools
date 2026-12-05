@@ -9,7 +9,7 @@
             android:theme="@style/Theme.UiPe"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".xml_activity.RecycleViewActivity"
+            android:name=".xml_activity.recycles.RecycleViewActivity"
             android:exported="false"
             android:theme="@style/Theme.UiPe"
             android:windowSoftInputMode="adjustResize" />
