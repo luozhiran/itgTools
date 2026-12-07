@@ -1,4 +1,4 @@
-package com.itg.uipe.xml_activity
+package com.itg.uipe.xmlactivity
 
 import android.graphics.Point
 import android.graphics.Rect

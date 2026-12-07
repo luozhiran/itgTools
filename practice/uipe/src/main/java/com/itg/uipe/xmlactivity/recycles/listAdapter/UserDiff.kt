@@ -1,4 +1,4 @@
-package com.itg.uipe.xml_activity.recycles.listAdapter
+package com.itg.uipe.xmlactivity.recycles.listAdapter
 
 import androidx.recyclerview.widget.DiffUtil
 

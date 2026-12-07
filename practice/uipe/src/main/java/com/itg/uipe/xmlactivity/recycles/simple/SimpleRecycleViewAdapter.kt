@@ -1,4 +1,4 @@
-package com.itg.uipe.xml_activity.recycles.simple
+package com.itg.uipe.xmlactivity.recycles.simple
 
 import android.view.LayoutInflater
 import android.view.ViewGroup

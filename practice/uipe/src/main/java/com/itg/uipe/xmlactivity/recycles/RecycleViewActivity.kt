@@ -1,4 +1,4 @@
-package com.itg.uipe.xml_activity.recycles
+package com.itg.uipe.xmlactivity.recycles
 
 import android.os.Bundle
 import androidx.activity.enableEdgeToEdge
@@ -8,7 +8,7 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.itg.uipe.R
 import com.itg.uipe.databinding.ActivityRecycleViewBinding
-import com.itg.uipe.xml_activity.recycles.simple.SimpleRecycleViewAdapter
+import com.itg.uipe.xmlactivity.recycles.simple.SimpleRecycleViewAdapter
 
 class RecycleViewActivity : AppCompatActivity() {
 
