@@ -204,7 +204,7 @@ adapter.submitList(
 
 1. [MainActivity](../../../../../../app/src/main/java/com/itg/itgtools/MainActivity.kt) 给首页 RecyclerView 设置 `LinearLayoutManager` 和 Adapter。
 2. [HomeExploreAdapter](../../../../../../app/src/main/java/com/itg/itgtools/HomeExploreAdapter.kt) 展示 `ListAdapter`、ViewHolder、`onCreateViewHolder()`、`onBindViewHolder()` 与 `DiffUtil.ItemCallback` 的实际用法。
-3. [RecycleViewActivity](../com/itg/uipe/xml_activity/RecycleViewActivity.kt) 目前只是 `uipe` 中的空页面骨架，还没有列表实现；学习时先对照首页的现成实现。
+3. [RecycleViewActivity](../com/itg/uipe/xmlactivity/RecycleViewActivity.kt) 目前只是 `uipe` 中的空页面骨架，还没有列表实现；学习时先对照首页的现成实现。
 
 **建议练习顺序：** 先显示 20 条文本 → 滚动时在 `onCreateViewHolder` / `onBindViewHolder` 打日志，观察复用 → 增删一条数据并用 `submitList` 更新 → 加一个“选中”状态，检查回收后是否串位。
 
