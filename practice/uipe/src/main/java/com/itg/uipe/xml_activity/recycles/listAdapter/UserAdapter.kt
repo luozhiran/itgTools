@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.ListAdapter
 import com.itg.uipe.databinding.AdapterSimpleItemBinding
+import com.itg.uipe.databinding.AdapterUserItemBinding
 
 class UserAdapter : ListAdapter<User, UserViewHolder>(diff) {
     override fun onCreateViewHolder(
