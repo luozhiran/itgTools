@@ -72,4 +72,5 @@ dependencies {
     implementation(project(":practice:uipe"))
     implementation(project(":practice:coroutinepe"))
     implementation(project(":practice:threadpe"))
+    implementation(project(":practice:im"))
 }
