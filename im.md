@@ -1,0 +1,20 @@
+应用名称:com.itg.im
+SDKAppID: 1600177776
+SecretKey: d0d6afab7882ceb0251589e47b9809d0f7242e4f69f36b4f3a9f1129b8394087
+
+
+
+用户名：test01
+昵称：number01
+UserSig: eJyrVgrxCdYrSy1SslIy0jNQ0gHzM1NS80oy0zLBwiWpxSUGhlCZ4pTsxIKCzBQlK0MzAwNDcyAwg8ikVhRkFqUCxU1NTY0MDAwgoiWZuSAxc0szc0MLU0tTqCmZ6UCD-X2dMv1LnXJSchy9vMuMCwPd0svCw7O9XZyNTbXdEjOcSkpzQ4tCvKNKk22VagFLcTHo
+
+
+
+用户名：test02
+昵称：number03
+UserSig:eJyrVgrxCdYrSy1SslIy0jNQ0gHzM1NS80oy0zLBwiWpxSUGRlCZ4pTsxIKCzBQlK0MzAwNDcyAwg8ikVhRkFqUCxU1NTY0MDAwgoiWZuSAxc0szc0MLM3MTqCmZ6UCDvQ38vD3KclIqzBw9EkNNkyyyjNzKU9JKHE2zXT3DtcMrM0Is04DCfgX5tkq1ADz0MUo_
+
+
+
+
+登录 IM SDK 时，传入 `SDKAppID + userID + userSig` 即可。
