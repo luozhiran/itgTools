@@ -92,7 +92,7 @@ internal class CustomMsg {
         val v2TIMMessage =
             V2TIMManager.getMessageManager().createCustomMessage(msg.toByteArray())
         // 发送消息
-        V2TIMManager.getMessageManager().sendMessage(v2TIMMessage, null, receiverUserID, V2TIMMessage.V2TIM_PRIORITY_NORMAL, false, null, object : V2TIMSendCallback<V2TIMMessage?> {
+        return V2TIMManager.getMessageManager().sendMessage(v2TIMMessage, null, receiverUserID, V2TIMMessage.V2TIM_PRIORITY_NORMAL, false, null, object : V2TIMSendCallback<V2TIMMessage?> {
                 override fun onProgress(progress: Int) {
                     // 自定义消息不会回调进度
                 }
