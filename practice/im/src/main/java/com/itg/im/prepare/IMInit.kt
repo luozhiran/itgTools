@@ -50,14 +50,25 @@ class IMInit {
     }
 
 
-    fun init() {
+    /**
+     * 初始化 imsdk
+     */
+    fun initSDK() {
         V2TIMManager.getInstance().addIMSDKListener(sdkListener)
         // 初始化 IM SDK，调用这个接口后，可以立即调用登录接口。
         V2TIMManager.getInstance()
             .initSDK(IM.imConfig.application, IM.imConfig.SDKAppID, IM.imConfig.v2TIMSDKConfig)
     }
 
-    fun release() {
+    /**
+     * 反初始化
+     * 普通情况下，如果您的应用生命周期跟 IM SDK 生命周期一致，退出应用前可以不进行反初始化。
+     * 但有些特殊场景，例如您只在进入特定界面后才初始化 IM SDK，退出界面后不再使用，可以对 IM SDK 进行反初始化。
+     * 反初始化需要操作 2 步：
+     * 1. 如果您前面调用了 addIMSDKListener 添加了 SDK 监听器，此时请调用 removeIMSDKListener 移除 SDK 监听器。
+     * 2. 调用反初始化接口 unInitSDK
+     */
+    fun unInitSDK() {
         // 移除 V2TIMSDKListener 的事件监听器，sdkListener 是 V2TIMSDKListener 的实现类
         V2TIMManager.getInstance().removeIMSDKListener(sdkListener);
         // 反初始化 SDK
