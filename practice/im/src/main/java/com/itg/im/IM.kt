@@ -1,5 +1,7 @@
 package com.itg.im
 
+import com.itg.im.messages.ImReceiver
+import com.itg.im.messages.ImSend
 import com.itg.im.prepare.IMInit
 
 object IM {
@@ -15,4 +17,8 @@ object IM {
     }
 
     val imInit: IMInit by lazy { IMInit() }
+
+    val imSend : ImSend by lazy { ImSend() }
+
+    val imReceiver: ImReceiver by lazy { ImReceiver() }
 }
