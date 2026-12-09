@@ -1,5 +1,14 @@
 package com.itg.im.messages
 
+import android.util.Log
+import com.itg.im.messages.advancedHistory.AdvancedHistory
+import com.itg.im.messages.advancedHistory.SimpleHistory
+import com.tencent.imsdk.v2.V2TIMManager
+import com.tencent.imsdk.v2.V2TIMMessage
+import com.tencent.imsdk.v2.V2TIMMessageListGetOption
+import com.tencent.imsdk.v2.V2TIMValueCallback
+
+
 /**
  * 功能描述
  *  拉取历史消息的 API 在类 V2TIMManager 和 V2TIMMessageManager中。
@@ -27,4 +36,228 @@ package com.itg.im.messages
  *  富媒体消息（图片、文件、语音等）对应的文件存储时长，与历史消息存储时长保持一致。
  */
 class ImHistory {
+
+
+    private val advancedHistory: AdvancedHistory by lazy { AdvancedHistory() }
+
+    private val simpleHistory : SimpleHistory by lazy { SimpleHistory() }
+
+
+    fun getC2CHistoryMessageList(userID: String, count: Int) {
+        simpleHistory.getC2CHistoryMessageList(userID,count)
+    }
+
+
+    fun getGroupHistoryMessageList(groupId: String, count: Int){
+        simpleHistory.getGroupHistoryMessageList(groupId,count)
+    }
+
+    /**
+     * 从 timeBegin 时间 向当前时间的前面拉取 timePeriod （ 1 * 24 * 60 * 60） 拉取一天时间的消息
+     */
+    fun getGroupHistoryMessageListForTimeBefore(
+        groupId: String,
+        timeBegin: Long,
+        timePeriod: Long
+    ) {
+        advancedHistory.groupHistoryMessageList(
+            groupId,
+            timeBegin,
+            timePeriod,
+            V2TIMMessageListGetOption.V2TIM_GET_CLOUD_OLDER_MSG, // 指定 从锚点timeBegin时间向后开始timePeriod时间段
+            onSuccess = {
+
+            },
+            onError = { code, desc ->
+
+            }
+        )
+    }
+
+    /**
+     *  从 timeBegin 时间 向当前时间的后面拉取 timePeriod （ 1 * 24 * 60 * 60） 拉取一天时间的消息
+     *  例如：2022-01-01 00:00:00 时间开始，向2022-01-02 00:00:00拉取 24小时时间的数据
+     */
+    fun getGroupHistoryMessageListForTimeAfter(groupId: String, timeBegin: Long, timePeriod: Long) {
+        advancedHistory.groupHistoryMessageList(
+            groupId,
+            timeBegin,
+            timePeriod,
+            V2TIMMessageListGetOption.V2TIM_GET_CLOUD_NEWER_MSG,// 指定 从锚点timeBegin时间向前开始timePeriod时间段
+            onSuccess = {
+
+            },
+            onError = { code, desc ->
+
+            }
+        )
+    }
+
+
+    /**
+     * 从 timeBegin 时间 向当前时间的后面拉取 timePeriod （ 1 * 24 * 60 * 60） 拉取一天时间的消息，
+     * 分页拉取
+     */
+    fun getGroupHistoryMessageListForTimeBeforeAndPage(
+        groupId: String,
+        timeBegin: Long,
+        timePeriod: Long,
+        count: Int,
+        lastMsg: V2TIMMessage? = null
+    ) {
+        var lastMsg:V2TIMMessage?=null
+        advancedHistory.groupHistoryMessageList(
+            groupId,
+            timeBegin,
+            timePeriod,
+            count,
+            V2TIMMessageListGetOption.V2TIM_GET_CLOUD_OLDER_MSG,
+            lastMsg,
+            onSuccess = {
+
+            },
+            onError = {code, desc ->
+            },
+            onLastMsg = {
+                lastMsg = it
+            }
+        )
+    }
+
+    /**
+     * 从 timeBegin 时间 向当前时间的前面拉取 timePeriod （ 1 * 24 * 60 * 60） 拉取一天时间的消息，
+     */
+    fun getGroupHistoryMessageListForTimeAfterAndPage(
+        groupId: String,
+        timeBegin: Long,
+        timePeriod: Long,
+        count: Int,
+        lastMsg: V2TIMMessage? = null
+    ) {
+        var lastMsg:V2TIMMessage?=null
+        advancedHistory.groupHistoryMessageList(
+            groupId,
+            timeBegin,
+            timePeriod,
+            count,
+            V2TIMMessageListGetOption.V2TIM_GET_CLOUD_NEWER_MSG,
+            lastMsg,
+            onSuccess = {
+
+            },
+            onError = {code, desc ->
+            },
+            onLastMsg = {
+                lastMsg = it
+            }
+        )
+    }
+
+
+
+    /**
+     * 从 timeBegin 时间 向当前时间的前面拉取 timePeriod （ 1 * 24 * 60 * 60） 拉取一天时间的消息
+     */
+    fun getUserHistoryMessageListForTimeBefore(
+        userID: String,
+        timeBegin: Long,
+        timePeriod: Long
+    ) {
+        advancedHistory.userHistoryMessageList(
+            userID,
+            timeBegin,
+            timePeriod,
+            V2TIMMessageListGetOption.V2TIM_GET_CLOUD_OLDER_MSG, // 指定 从锚点timeBegin时间向后开始timePeriod时间段
+            onSuccess = {
+
+            },
+            onError = { code, desc ->
+
+            }
+        )
+    }
+
+
+
+
+    /**
+     *  从 timeBegin 时间 向当前时间的后面拉取 timePeriod （ 1 * 24 * 60 * 60） 拉取一天时间的消息
+     *  例如：2022-01-01 00:00:00 时间开始，向2022-01-02 00:00:00拉取 24小时时间的数据
+     */
+    fun getUserHistoryMessageListForTimeAfter(userID: String, timeBegin: Long, timePeriod: Long) {
+        advancedHistory.userHistoryMessageList(
+            userID,
+            timeBegin,
+            timePeriod,
+            V2TIMMessageListGetOption.V2TIM_GET_CLOUD_NEWER_MSG,// 指定 从锚点timeBegin时间向前开始timePeriod时间段
+            onSuccess = {
+
+            },
+            onError = { code, desc ->
+
+            }
+        )
+    }
+
+
+    /**
+     * 从 timeBegin 时间 向当前时间的后面拉取 timePeriod （ 1 * 24 * 60 * 60） 拉取一天时间的消息，
+     * 分页拉取
+     */
+    fun getUserHistoryMessageListForTimeBeforeAndPage(
+        userID: String,
+        timeBegin: Long,
+        timePeriod: Long,
+        count: Int,
+        lastMsg: V2TIMMessage? = null
+    ) {
+        var lastMsg:V2TIMMessage?=null
+        advancedHistory.userHistoryMessageList(
+            userID,
+            timeBegin,
+            timePeriod,
+            count,
+            V2TIMMessageListGetOption.V2TIM_GET_CLOUD_OLDER_MSG,
+            lastMsg,
+            onSuccess = {
+
+            },
+            onError = {code, desc ->
+            },
+            onLastMsg = {
+                lastMsg = it
+            }
+        )
+    }
+
+    /**
+     * 从 timeBegin 时间 向当前时间的前面拉取 timePeriod （ 1 * 24 * 60 * 60） 拉取一天时间的消息，
+     */
+    fun getUserHistoryMessageListForTimeAfterAndPage(
+        userID: String,
+        timeBegin: Long,
+        timePeriod: Long,
+        count: Int,
+        lastMsg: V2TIMMessage? = null
+    ) {
+        var lastMsg:V2TIMMessage?=null
+        advancedHistory.userHistoryMessageList(
+            userID,
+            timeBegin,
+            timePeriod,
+            count,
+            V2TIMMessageListGetOption.V2TIM_GET_CLOUD_NEWER_MSG,
+            lastMsg,
+            onSuccess = {
+
+            },
+            onError = {code, desc ->
+            },
+            onLastMsg = {
+                lastMsg = it
+            }
+        )
+    }
+
+
 }
